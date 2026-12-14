@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«billing-payment-verification»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

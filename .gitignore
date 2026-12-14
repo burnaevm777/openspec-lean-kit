@@ -1,0 +1,25 @@
+# Lean build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.olean.lock
+
+# Maven / Kotlin build artifacts
+target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+
+# Local verification runs
+verification/.cache/

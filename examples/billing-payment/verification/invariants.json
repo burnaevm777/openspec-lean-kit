@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project": "billing-payment",
+  "invariants": [
+    {
+      "id": "INV-PAY-001",
+      "statement": "Balance never goes negative after a successful payment.",
+      "tier": "proven",
+      "leanFile": "verification/Billing.lean",
+      "leanTheorem": "Billing.balance_nonnegative_after_payment",
+      "openspecRef": "openspec/changes/add-payment/specs/billing/spec.md",
+      "productionSurface": [],
+      "residualAxioms": [],
+      "falsifier": "scripts/check-lean.ps1"
+    },
+    {
+      "id": "INV-PAY-002",
+      "statement": "Duplicate payment request with same requestId leaves state unchanged.",
+      "tier": "proven",
+      "leanFile": "verification/Billing.lean",
+      "leanTheorem": "Billing.duplicate_request_unchanged",
+      "openspecRef": "openspec/changes/add-payment/specs/billing/spec.md",
+      "productionSurface": [],
+      "residualAxioms": [],
+      "falsifier": "scripts/check-lean.ps1"
+    }
+  ]
+}

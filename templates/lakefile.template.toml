@@ -1,0 +1,12 @@
+name = "verification"
+version = "0.1.0"
+defaultTargets = ["Verification"]
+
+[[lean_lib]]
+name = "Verification"
+
+# Add dependencies here only if you truly need them:
+# [[require]]
+# name = "mathlib"
+# scope = "leanprover-community"
+# version = "v4.37.0"

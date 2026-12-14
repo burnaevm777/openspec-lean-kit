@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "project": "replace-me",
+  "invariants": [
+    {
+      "id": "INV-EXAMPLE-001",
+      "statement": "Balance never goes negative after a successful payment.",
+      "tier": "proven",
+      "leanFile": "verification/Example.lean",
+      "leanTheorem": "Example.balance_nonnegative",
+      "openspecRef": "openspec/specs/example/spec.md",
+      "productionSurface": ["src/example/balance.ts"],
+      "residualAxioms": [],
+      "falsifier": "scripts/check-lean.ps1"
+    }
+  ]
+}

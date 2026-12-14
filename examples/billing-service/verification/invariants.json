@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "project": "billing-service",
+  "invariants": [
+    {
+      "id": "INV-PAY-001",
+      "statement": "Из неотрицательного баланса никакой платеж не может увести баланс в минус.",
+      "tier": "proven",
+      "leanFile": "verification/Billing.lean",
+      "leanTheorem": "Billing.balance_nonnegative_after_payment",
+      "openspecRef": "openspec/specs/billing/spec.md",
+      "productionSurface": ["src/main/kotlin/com/example/billing/service/PaymentService.kt"],
+      "residualAxioms": [],
+      "falsifier": "scripts/check-lean.ps1"
+    },
+    {
+      "id": "INV-PAY-002",
+      "statement": "Повторный запрос с тем же requestId не меняет состояние.",
+      "tier": "proven",
+      "leanFile": "verification/Billing.lean",
+      "leanTheorem": "Billing.duplicate_request_unchanged",
+      "openspecRef": "openspec/specs/billing/spec.md",
+      "productionSurface": ["src/main/kotlin/com/example/billing/service/PaymentService.kt"],
+      "residualAxioms": [],
+      "falsifier": "scripts/check-lean.ps1"
+    }
+  ],
+  "gateTheorems": [
+    {
+      "theorem": "premium_delta_incompatible",
+      "file": "verification/PremiumConflict.lean",
+      "reason": "Артефакт гейта master-spec: доказательство несовместимости BILLING-PREMIUM-001 с INV-PAY-001 (выводится False). Не продуктовый инвариант — change add-premium-overdraft заблокирован."
+    },
+    {
+      "theorem": "overdraft_witness",
+      "file": "verification/PremiumConflict.lean",
+      "reason": "Артефакт гейта master-spec: достижимость сценария овердрафта из дельта-спеки (свидетель к контрпримеру)."
+    },
+    {
+      "theorem": "idempotency_vs_audit_incompatible",
+      "file": "verification/PremiumConflict.lean",
+      "reason": "Артефакт гейта master-spec: доказательство несовместимости BILLING-PREMIUM-002 с INV-PAY-002 (выводится False). Не продуктовый инвариант."
+    }
+  ]
+}

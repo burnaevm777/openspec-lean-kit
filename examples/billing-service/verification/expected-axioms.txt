@@ -1,0 +1,7 @@
+# Allowed axioms in proofs. One per line. '#' starts a comment.
+# Standard Lean axioms — safe to keep:
+propext
+Classical.choice
+Quot.sound
+
+# Add domain-specific axioms BELOW this line with a justification comment.
